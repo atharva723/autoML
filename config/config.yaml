@@ -1,0 +1,40 @@
+project:
+  random_state: 42
+
+data:
+  test_size: 0.2
+  sample_for_tuning: 50000   # used for Optuna speed
+  chunk_size: 200000
+
+preprocessing:
+  scaler: standard   # standard | minmax
+  handle_outliers: true
+  outlier_method: iqr
+  remove_high_corr: true
+  corr_threshold: 0.9
+
+tuning:
+  enable: true
+  n_trials: 30
+  timeout: 1800
+
+models:
+  classification:
+    - logistic
+    - random_forest
+    - xgboost
+    - svm
+
+  regression:
+    - linear
+    - random_forest
+    - xgboost
+    - svr
+
+output:
+  model_path: models/best_model.pkl
+  save_model: true
+
+explain:
+  shap_sample_size: 2000
+  generate_shap: true
